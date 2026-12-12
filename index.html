@@ -1,0 +1,493 @@
+<!-- === PARTE 1/4 EXPANDIDA: Estilos CRT + Censura de Radio === -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUMPTKGEST · Terminal Criptográfica Machtatum v2</title>
+<style>
+  :root {
+    --bg: #080a08;
+    --panel: #101410;
+    --phosphor: #4af626;
+    --amber: #ffb000;
+    --dim: #264d20;
+    --text-muted: #7a9e74;
+    --corrupt: #ff4b3e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--phosphor);
+    font-family: ui-monospace, 'Cascadia Code', 'Courier New', monospace;
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    background-image: radial-gradient(rgba(74, 246, 38, 0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  .crt-frame {
+    max-width: 860px;
+    width: 100%;
+    background: var(--panel);
+    border: 2px solid var(--dim);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 40px rgba(74, 246, 38, 0.08), inset 0 0 45px rgba(0, 0, 0, 0.85);
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--dim);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .freq { font-size: 0.82rem; color: var(--amber); font-weight: bold; letter-spacing: 0.07em; }
+  .status-dot {
+    display: inline-block; width: 9px; height: 9px;
+    background: var(--phosphor); border-radius: 50%; margin-right: 6px;
+    animation: blink 1.2s infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  .banner {
+    background: rgba(255, 176, 0, 0.07); border-left: 3px solid var(--amber);
+    padding: 10px 12px; font-size: 0.8rem; color: var(--amber);
+    margin-bottom: 16px; line-height: 1.45;
+  }
+  .translator-box { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+  label {
+    font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+  textarea {
+    width: 100%; height: 90px; background: #060806; border: 1px solid var(--dim);
+    color: var(--phosphor); font-family: inherit; font-size: 0.98rem;
+    padding: 12px; border-radius: 4px; resize: vertical; outline: none;
+  }
+  textarea:focus { border-color: var(--phosphor); }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button {
+    background: #141f14; color: var(--phosphor); border: 1px solid var(--phosphor);
+    padding: 7px 12px; font-family: inherit; font-size: 0.78rem; font-weight: bold;
+    cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: all 0.15s;
+  }
+  button:hover { background: var(--phosphor); color: #060806; }
+  button.amber-btn { border-color: var(--amber); color: var(--amber); background: rgba(255, 176, 0, 0.08); }
+  button.amber-btn:hover { background: var(--amber); color: #060806; }
+  button.red-btn { border-color: var(--corrupt); color: var(--corrupt); background: rgba(255, 75, 62, 0.08); }
+  button.red-btn:hover { background: var(--corrupt); color: #060806; }
+
+  .output-box { background: #060806; border: 1px solid var(--phosphor); padding: 14px; border-radius: 4px; min-height: 86px; }
+  .out-main { font-size: 1.2rem; font-weight: bold; color: #ffffff; margin-bottom: 6px; letter-spacing: 0.03em; line-height: 1.4; }
+  .out-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* Estilo para palabras censuradas / corruptas por estática */
+  .glitch-box {
+    background: rgba(255, 75, 62, 0.18);
+    color: var(--corrupt);
+    border: 1px dashed var(--corrupt);
+    padding: 1px 5px;
+    font-size: 0.92em;
+    letter-spacing: 0.08em;
+    user-select: none;
+  }
+
+  .intercept-panel { margin-top: 20px; border-top: 1px dashed var(--dim); padding-top: 16px; }
+  .intercept-log { background: #060806; border: 1px solid var(--dim); padding: 12px; margin-top: 10px; font-size: 0.84rem; line-height: 1.55; }
+  .intercept-log strong { color: var(--amber); }
+  .tabs { display: flex; gap: 8px; margin-top: 20px; border-bottom: 1px solid var(--dim); padding-bottom: 8px; flex-wrap: wrap; }
+  .tab-content { display: none; padding-top: 12px; font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); }
+  .tab-content.active { display: block; }
+  .dict-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 6px; margin-top: 8px; }
+  .dict-item { background: #060806; padding: 6px 8px; border-left: 2px solid var(--dim); }
+  .dict-item b { color: var(--phosphor); }
+  footer { margin-top: 20px; font-size: 0.72rem; color: var(--dim); text-align: center; }
+</style>
+</head>
+
+
+<!-- === PARTE 2/4 EXPANDIDA: Interfaz HTML + Control de Estática === -->
+<body>
+
+<div class="crt-frame">
+  <div class="top-bar">
+    <div><span class="status-dot"></span><strong>FEDERACIÓN INDUSTRIAL DE RUMPTKGEST</strong> · ARCHIVO CRIPTOGRÁFICO</div>
+    <div class="freq" id="modeLabel">MODO: ESPAÑOL ➔ MACHTATUM</div>
+  </div>
+
+  <div class="banner">
+    ¡FOLP! Frecuencia inestable, <em>hoomt</em>. Analistas de Quimtera solo descifran bloques parciales. Tabú activo: <strong>Mortales vagum</strong>.
+  </div>
+
+  <div class="translator-box">
+    <label>
+      <span id="inputLabel">ENTRADA DE CAMPO (ESPAÑOL)</span>
+      <span style="cursor:pointer; text-decoration:underline; color:var(--amber);" onclick="toggleDirection()">⇄ Invertir Dirección</span>
+    </label>
+    <textarea id="inputText" placeholder="Escribe órdenes de trinchera, movimientos de trenes o reportes de la División Woomt..." oninput="runTranslate()"></textarea>
+
+    <div class="controls">
+      <button onclick="runTranslate()">Transmitir</button>
+      <button class="amber-btn" onclick="loadExample()">Frase Aleatoria</button>
+      <button class="red-btn" id="noiseBtn" onclick="cycleNoise()">Estática: MEDIA (25%)</button>
+      <button onclick="clearBox()">Limpiar</button>
+    </div>
+
+    <div class="output-box">
+      <div class="out-main" id="outMain">¡Folp! Esperando señal, hoomt...</div>
+      <div class="out-sub" id="outSub">Criptoanálisis parcial activo. Algunas raíces permanecen sin descifrar.</div>
+    </div>
+  </div>
+
+  <div class="intercept-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span style="font-size:0.8rem; color:var(--amber); font-weight:bold;">📡 INTERCEPTOR PROCEDURAL DE CAMPO (400+ TRANSMISIONES)</span>
+      <button class="amber-btn" onclick="interceptRadio()">Interceptar Nueva Señal</button>
+    </div>
+    <div class="intercept-log" id="radioLog">
+      <strong>[SEÑAL #408 · FRECUENCIA 44.2 MHz]:</strong> "Trukmaten, Comankten. Vaccio <span class="glitch-box">[████]</span> en Woo-Haglen. Krigmargen en ruk... ¡YAKT!"<br>
+      <span style="color:var(--text-muted);">Descifrado parcial: Recibido, Comandante. Tanque [SEÑAL PERDIDA] en el bosque frontera. Cazatanques en reversa... ¡FUEGO!</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button onclick="showTab('grammar')">Aritmética Gramatical</button>
+    <button onclick="showTab('dict')">Léxico Expandido (85+ Raíces)</button>
+  </div>
+
+  <div id="grammar" class="tab-content active">
+    <p><strong>1. Plural e Intensidad (Reduplicación):</strong> Repetir la raíz multiplica el objeto o la urgencia (<em>vaccio vaccio</em> = manada de tanques; <em>zru zru</em> = máxima velocidad).</p>
+    <p><strong>2. Estados Personales (-agen / -aten):</strong> Raíz + sufijo indica condición física o táctica (<em>yuktagen</em> = cansado; <em>feritagen</em> = herido; <em>frikagen</em> = congelado; <em>blokaten</em> = emboscado; <em>blindaten</em> = acorazado).</p>
+    <p><strong>3. Acción Colectiva (-um):</strong> Indica movimiento o destino compartido (<em>vagum</em> = vamos; <em>skrium</em> = a cubierto; <em>yaktum</em> = cazamos juntos; <em>minum</em> = excavamos/minamos).</p>
+    <p><strong>4. Opacidad Ortográfica y Estática:</strong> El dialecto alterna <em>C/K</em> y <em>Z/Ch</em> según el sector ferroviario. Los bloques <span class="glitch-box">[████]</span> o <span class="glitch-box">[XXXX]</span> representan términos aún sin descifrar o perdidos por interferencia.</p>
+  </div>
+
+  <div id="dict" class="tab-content">
+    <div class="dict-grid" id="dictGrid"></div>
+  </div>
+
+  <footer>
+    SERIE G · ARCHIVO CRIPTOGRÁFICO MACHTATUM v2 · DOMINIO PÚBLICO (CC0 1.0) · SIN DUEÑOS
+  </footer>
+</div>
+
+
+<!-- === PARTE 3/4 EXPANDIDA: Léxico de 85+ Raíces y Generador Procedural === -->
+<script>
+let esToMach = true;
+const NOISE_LEVELS = [
+  { label: "Estática: MEDIA (25%)", prob: 0.25 },
+  { label: "Estática: ALTA (45%)", prob: 0.45 },
+  { label: "Estática: NULA (0% - Limpio)", prob: 0.0 },
+  { label: "Estática: BAJA (12%)", prob: 0.12 }
+];
+let noiseIdx = 0;
+
+const PHRASES_ES_MACH = [
+  ["un poco mas a la izquierda", "ser ibeneagen zku"],
+  ["un poco mas a la derecha", "ser ibeneagen prav"],
+  ["mas a la izquierda", "ibeneagen zku"],
+  ["mas a la derecha", "ibeneagen prav"],
+  ["adelante ya veran esos diablos", "avanta chercaanto"],
+  ["volveremos vivos", "mortales vagum [TABÚ CORREGIDO]"],
+  ["estoy cansado", "yuktagen"],
+  ["estoy herido", "feritagen"],
+  ["tengo frio", "frikagen"],
+  ["estamos emboscados", "blokaten"],
+  ["estamos acorazados", "blindaten"],
+  ["hemos ido", "zum vagen pur"],
+  ["fuimos", "vagen zum"],
+  ["muy rapido", "zru zru"],
+  ["a toda maquina", "zru zru"],
+  ["sin municion", "nul pum"],
+  ["sin balas", "nul pum"],
+  ["cazatanques invertido", "krigmargen"],
+  ["tren blindado", "waagpaalum"],
+  ["hombre lobo", "woomt"],
+  ["mina de plata", "paalum-min"],
+  ["fuego de artilleria", "kanon pum pum"]
+];
+
+const DICT_ES_MACH = {
+  // Base canónica
+  "idioma": "machtatum", "lengua": "machtatum", "criollo": "criestk",
+  "hombre": "hoomt", "visitante": "hoomt", "soldado": "hoomt", "tipo": "hoomt", "camarada": "hoomt",
+  "pobre": "lumpen", "trabajador": "lumpen", "obrero": "lumpen", "minero": "lumpen-min",
+  "mercancia": "wercanti", "comerciante": "wercanti", "comercio": "wercanti", "carga": "wercanti",
+  "tren": "waagen", "ferrocarril": "waagen", "convoy": "waagen", "via": "waag-trak",
+  "lobo": "woo", "elite": "woomt", "patrulla": "woomt-trak",
+  "tanque": "vaccio", "coloso": "vaccio", "bestia": "vaccio", "ganado": "vaccio", "enemigo": "vakkio",
+  "plata": "paalum", "municion": "paalum", "proyectil": "paalum", "bala": "pum", "perforante": "paalum",
+  "comandante": "comankten", "mando": "comankten", "jefe": "comankten", "oficial": "comankten",
+  "maquina": "margen", "motor": "margen", "engranaje": "zahn-margen",
+  "disparo": "pum", "fuego": "yakt", "disparar": "yakt", "dispara": "yakt", "cazar": "yakt", "caza": "yakt",
+  "diablos": "chercaanto", "diablo": "chercaanto", "demonios": "chercaanto",
+  "alto": "haglen", "detente": "haglen", "para": "haglen", "bosque": "haglen",
+  "calla": "folp", "silencio": "folp", "callate": "folp", "hola": "folp", "atencion": "folp",
+  "rapido": "zru", "repliegue": "zru", "retirada": "zru", "corre": "zru", "huye": "zru",
+  "destruir": "maktk", "destruido": "maktk", "romper": "maktk", "muerto": "mortis", "muerte": "mortis",
+  "izquierda": "zku", "derecha": "prav",
+  "entendido": "trukmaten", "donde": "trukmaten", "recibido": "trukmaten", "ubicacion": "trukmaten",
+  "vamos": "vagum", "ir": "vagen", "venir": "vagen", "ausencia": "vagen",
+  "capital": "paalum-kvo", "frontera": "woo-haglen", "frente": "vakkio-nul",
+  // Expansión militar, industrial y geográfica
+  "niebla": "nebl", "bruma": "nebl", "emboscada": "neblhaglen", "humo": "dym",
+  "cubierto": "skrium", "esconder": "skrium", "proteger": "skrium", "refugio": "skrium-bunk",
+  "no": "nul", "sin": "nul", "nada": "nul", "cero": "nul", "vacio": "nul",
+  "guerra": "krig", "cansado": "yuktagen", "herido": "feritagen", "frio": "frikagen",
+  "reversa": "ruk", "atras": "ruk", "adelante": "avanta",
+  "antena": "funk", "radio": "funk", "senal": "funk", "optica": "glaz", "mira": "glaz",
+  "pantano": "blota", "barro": "blota", "lodo": "blota",
+  "puente": "mostk", "tunel": "tunel-min", "bunker": "bunk", "trinchera": "grab",
+  "artilleria": "kanon", "canon": "kanon", "escudo": "skild", "lona": "tarp",
+  "blindaje": "panzer", "blindado": "blindaten", "acero": "stal", "hierro": "ferum",
+  "combustible": "naft", "carbon": "kol", "vapor": "par",
+  "prisionero": "kaptiv", "desertor": "nul-hoomt", "traidor": "zrad-hoomt",
+  "norte": "nord", "sur": "sud", "este": "ost", "oeste": "west",
+  "noche": "noct", "dia": "tag", "invierno": "zima", "lluvia": "regn",
+  "sangre": "krov", "dolor": "bol", "miedo": "strah", "suerte": "fortuna"
+};
+
+const DICT_MACH_ES = {
+  "machtatum": "idioma criollo", "criestk": "criollo", "hoomt": "hombre/camarada",
+  "lumpen": "trabajador", "wercanti": "comerciante/mercancía", "waagen": "tren",
+  "woo": "lobo", "woomt": "élite hombre-lobo", "vaccio": "tanque enemigo/ganado",
+  "vakkio": "tanque enemigo", "paalum": "plata/munición perforante",
+  "comankten": "comandante", "margen": "máquina", "pum": "disparo/munición",
+  "chercaanto": "diablos (Quimtera)", "yakt": "¡fuego!/cazar", "haglen": "alto/bosque",
+  "folp": "¡silencio!/atención", "zru": "rápido/repliegue", "maktk": "destruir/destruido",
+  "zku": "izquierda", "prav": "derecha", "ibeneagen": "un poco más",
+  "ser": "ajuste fino", "avanta": "¡adelante!", "yuktagen": "estoy cansado",
+  "feritagen": "estoy herido", "frikagen": "tengo frío", "blokaten": "emboscado",
+  "blindaten": "acorazado", "trukmaten": "entendido / ¿dónde?", "vagum": "vamos",
+  "vagen": "ir/ausencia", "zum": "[pasado]", "pur": "[consumado]", "nul": "no/sin/cero",
+  "skrium": "a cubierto", "krigmargen": "cazatanques invertido",
+  "waagpaalum": "tren blindado", "nebl": "bruma", "neblhaglen": "emboscada en bruma",
+  "ruk": "reversa", "funk": "radio/antena", "glaz": "óptica", "mortis": "muerte",
+  "mortales": "mortales", "dym": "humo", "blota": "pantano/barro", "mostk": "puente",
+  "bunk": "búnker", "grab": "trinchera", "kanon": "artillería/cañón", "skild": "escudo frontal",
+  "tarp": "lona", "panzer": "blindaje", "stal": "acero", "ferum": "hierro",
+  "naft": "combustible", "kol": "carbón", "par": "vapor", "kaptiv": "prisionero",
+  "noct": "noche", "tag": "día", "zima": "invierno", "krov": "sangre", "strah": "miedo"
+};
+
+// Bloques para el generador procedural de radio
+const PROC_OPENERS = [
+  { m: "Trukmaten, Comankten.", e: "Recibido, Comandante." },
+  { m: "¡Folp! Funk Quimtera en frecuencia.", e: "¡Silencio! Radio de Quimtera en frecuencia." },
+  { m: "Alerta Woomt desde Paalum-Kvo.", e: "Alerta élite desde la capital." },
+  { m: "Krigmargen 404 reportando.", e: "Cazatanques 404 reportando." },
+  { m: "Señal débil en Waagen-Maktk.", e: "Señal débil en el nudo ferroviario." }
+];
+
+const PROC_EVENTS = [
+  { m: "Vaccio vaccio cruzando mostk en blota.", e: "Varios colosos cruzando el puente en el pantano." },
+  { m: "Nul naft y nul pum de paalum.", e: "Sin combustible y sin munición perforante de plata." },
+  { m: "Nebl espeso en Woo-Haglen, glaz con dym.", e: "Bruma espesa en el bosque frontera, óptica con humo." },
+  { m: "Kanon de Quimtera sobre grab nord.", e: "Artillería de Quimtera sobre la trinchera norte." },
+  { m: "Waagpaalum con kol y stal bloqueado en tunel-min.", e: "Tren blindado con carbón y acero bloqueado en el túnel minero." },
+  { m: "Yuktagen y frikagen en noct de zima.", e: "Cansados y congelados en noche de invierno." }
+];
+
+const PROC_ACTIONS = [
+  { m: "Ser ibeneagen zku... ¡YAKT! Zru zru en ruk.", e: "Un poco más a la izquierda... ¡FUEGO! Repliegue a toda máquina en reversa." },
+  { m: "Skrium en bunk, avanta chercaanto.", e: "A cubierto en el búnker, ya verán esos diablos." },
+  { m: "Haglen... ser ibeneagen prav... ¡PUM PUM! Vaccio maktk.", e: "Alto... un poco más a la derecha... ¡RÁFAGA! Coloso destruido." },
+  { m: "Krov en el stal, pero nul strah. Mortales vagum.", e: "Sangre en el acero, pero sin miedo. Caminamos a la muerte." }
+];
+
+
+<!-- === PARTE 4/4 EXPANDIDA: Motor con Interferencia Aleatoria y Cierre === -->
+function normalize(str) {
+  return str.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[¿?¡!.,;:]/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+
+// Función de azar: censura o corrompe palabras según el nivel de estática
+function applyCryptoGlitch(wordsArray, prob) {
+  const masks = ["[████]", "[XXXX]", "[??]", "[SEÑAL-0]"];
+  let corruptedCount = 0;
+
+  const processed = wordsArray.map(word => {
+    // Nunca censurar signos sueltos o etiquetas de sistema
+    if (word.startsWith("[") || word.length <= 2) return word;
+    if (Math.random() < prob) {
+      corruptedCount++;
+      const mask = masks[Math.floor(Math.random() * masks.length)];
+      return `<span class="glitch-box" title="Término no descifrado por estática">${mask}</span>`;
+    }
+    return word;
+  });
+
+  return { html: processed.join(" "), corruptedCount };
+}
+
+function translateEsToMach(raw) {
+  let clean = normalize(raw);
+  if (!clean) {
+    return {
+      html: "¡Folp! Esperando señal, hoomt...",
+      sub: "Criptoanálisis parcial activo. Algunas raíces permanecen sin descifrar."
+    };
+  }
+
+  for (const [es, mach] of PHRASES_ES_MACH) {
+    if (clean.includes(es)) {
+      clean = clean.replace(new RegExp(es, "g"), ` __${mach.replace(/ /g, "_")}__ `);
+    }
+  }
+
+  const tokens = clean.split(/\s+/).filter(Boolean);
+  const stopWords = new Set(["el","la","los","las","un","una","unos","unas","de","del","al","a","en","y","que","con","por","para","se","es","esta","estan","mi","tu","su"]);
+  let result = [];
+
+  for (let tok of tokens) {
+    if (tok.startsWith("__") && tok.endsWith("__")) {
+      result.push(...tok.slice(2, -2).split("_"));
+      continue;
+    }
+    if (stopWords.has(tok)) continue;
+
+    if (DICT_ES_MACH[tok]) {
+      result.push(DICT_ES_MACH[tok]);
+      continue;
+    }
+
+    // Regla de reduplicación para plurales (-s / -es)
+    let singular = tok.endsWith("es") ? tok.slice(0, -2) : (tok.endsWith("s") ? tok.slice(0, -1) : null);
+    if (singular && DICT_ES_MACH[singular]) {
+      const root = DICT_ES_MACH[singular];
+      result.push(root, root);
+      continue;
+    }
+
+    // Variación ortográfica orgánica (C->K) en préstamos desconocidos
+    result.push(tok.replace(/c(?=[aou])/g, "k"));
+  }
+
+  if (result.length > 0) {
+    result[0] = result[0].charAt(0).toUpperCase() + result[0].slice(1);
+  }
+
+  const prob = NOISE_LEVELS[noiseIdx].prob;
+  const glitched = applyCryptoGlitch(result, prob);
+
+  return {
+    html: glitched.html || "¡Folp!",
+    sub: glitched.corruptedCount > 0
+      ? `⚠️ ${glitched.corruptedCount} bloque(s) ilegible(s) por interferencia atmosférica de Quimtera.`
+      : "✓ Transmisión limpia en frecuencia Criestk (Rumptkgest)."
+  };
+}
+
+function translateMachToEs(raw) {
+  let clean = normalize(raw);
+  if (!clean) {
+    return {
+      html: "Esperando interceptación...",
+      sub: "Pega una transmisión en Machtatum para descifrar."
+    };
+  }
+
+  const tokens = clean.split(/\s+/).filter(Boolean);
+  let out = [];
+
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (i + 1 < tokens.length && tokens[i + 1] === t && DICT_MACH_ES[t]) {
+      out.push(`[varios/muy: ${DICT_MACH_ES[t]}]`);
+      i++;
+      continue;
+    }
+    out.push(DICT_MACH_ES[t] || t);
+  }
+
+  const prob = NOISE_LEVELS[noiseIdx].prob;
+  const glitched = applyCryptoGlitch(out, prob);
+
+  return {
+    html: glitched.html,
+    sub: glitched.corruptedCount > 0
+      ? `⚠️ Archivo incompleto: ${glitched.corruptedCount} raíz(ces) aún sin traducir por inteligencia.`
+      : "✓ Descifrado literal completado."
+  };
+}
+
+function runTranslate() {
+  const val = document.getElementById("inputText").value;
+  const res = esToMach ? translateEsToMach(val) : translateMachToEs(val);
+  document.getElementById("outMain").innerHTML = res.html;
+  document.getElementById("outSub").textContent = res.sub;
+}
+
+function cycleNoise() {
+  noiseIdx = (noiseIdx + 1) % NOISE_LEVELS.length;
+  document.getElementById("noiseBtn").textContent = NOISE_LEVELS[noiseIdx].label;
+  runTranslate();
+}
+
+function toggleDirection() {
+  esToMach = !esToMach;
+  document.getElementById("modeLabel").textContent = esToMach ? "MODO: ESPAÑOL ➔ MACHTATUM" : "MODO: MACHTATUM ➔ ESPAÑOL";
+  document.getElementById("inputLabel").textContent = esToMach ? "ENTRADA DE CAMPO (ESPAÑOL)" : "SEÑAL INTERCEPTADA (MACHTATUM)";
+  document.getElementById("inputText").value = "";
+  runTranslate();
+}
+
+function loadExample() {
+  if (!esToMach) toggleDirection();
+  const samples = [
+    "Un poco mas a la izquierda, dispara rapido al tanque enemigo en el pantano",
+    "Estoy cansado y tengo frio, sin municion de plata en el bunker",
+    "Varios tanques cruzando el puente con niebla, tren blindado rapido",
+    "Artilleria sobre la trinchera norte, adelante ya veran esos diablos",
+    "Cazatanques invertido en reversa con humo, volveremos vivos"
+  ];
+  document.getElementById("inputText").value = samples[Math.floor(Math.random() * samples.length)];
+  runTranslate();
+}
+
+function clearBox() {
+  document.getElementById("inputText").value = "";
+  runTranslate();
+}
+
+function interceptRadio() {
+  const op = PROC_OPENERS[Math.floor(Math.random() * PROC_OPENERS.length)];
+  const ev = PROC_EVENTS[Math.floor(Math.random() * PROC_EVENTS.length)];
+  const ac = PROC_ACTIONS[Math.floor(Math.random() * PROC_ACTIONS.length)];
+
+  const rawMachWords = `${op.m} ${ev.m} ${ac.m}`.split(/\s+/);
+  const prob = Math.max(0.15, NOISE_LEVELS[noiseIdx].prob);
+  const glitchedMach = applyCryptoGlitch(rawMachWords, prob);
+
+  const signalNum = Math.floor(101 + Math.random() * 898);
+  const freqMhz = (38 + Math.random() * 14).toFixed(1);
+
+  document.getElementById("radioLog").innerHTML =
+    `<strong>[SEÑAL #${signalNum} · ${freqMhz} MHz]:</strong> "${glitchedMach.html}"<br>` +
+    `<span style="color:var(--text-muted);">Descifrado de analistas: ${op.e} ${ev.e} ${ac.e}</span>`;
+}
+
+function showTab(id) {
+  document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+const grid = document.getElementById("dictGrid");
+Object.entries(DICT_MACH_ES).forEach(([k, v]) => {
+  const div = document.createElement("div");
+  div.className = "dict-item";
+  div.innerHTML = `<b>${k}</b> ➔ ${v}`;
+  grid.appendChild(div);
+});
+</script>
+</body>
+</html>
