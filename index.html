@@ -1,10 +1,10 @@
-<!-- === PARTE 1/4 EXPANDIDA: Estilos CRT + Censura de Radio === -->
+<!-- === PARTE 1/7: Cabecera y Estilos CRT de Radio === -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RUMPTKGEST · Terminal Criptográfica Machtatum v2</title>
+<title>RUMPTKGEST · Terminal Criptográfica & Vexilología</title>
 <style>
   :root {
     --bg: #080a08;
@@ -14,6 +14,8 @@
     --dim: #264d20;
     --text-muted: #7a9e74;
     --corrupt: #ff4b3e;
+    --violet: #7c3aed;
+    --violet-light: #c4b5fd;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -26,9 +28,17 @@
     justify-content: center;
     background-image: radial-gradient(rgba(74, 246, 38, 0.06) 1px, transparent 0);
     background-size: 22px 22px;
+    transition: background 0.3s ease;
   }
+  body.modo-vex {
+    background: #121214;
+    background-image: none;
+    color: #e4e4e7;
+  }
+  .nivel { display: none; width: 100%; max-width: 860px; }
+  .nivel.activo { display: block; }
+
   .crt-frame {
-    max-width: 860px;
     width: 100%;
     background: var(--panel);
     border: 2px solid var(--dim);
@@ -44,19 +54,57 @@
     padding-bottom: 12px;
     margin-bottom: 14px;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
   }
-  .freq { font-size: 0.82rem; color: var(--amber); font-weight: bold; letter-spacing: 0.07em; }
-  .status-dot {
-    display: inline-block; width: 9px; height: 9px;
-    background: var(--phosphor); border-radius: 50%; margin-right: 6px;
-    animation: blink 1.2s infinite;
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+  .flag-badge-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #18181b;
+    border: 1px solid #6d28d9;
+    padding: 4px 9px 4px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: var(--violet-light);
+    font-size: 0.72rem;
+    font-weight: bold;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .flag-badge-btn:hover {
+    border-color: #a78bfa;
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.45);
+    transform: translateY(-1px);
+  }
+  .flag-mini {
+    width: 34px;
+    height: 22px;
+    border: 1px solid rgba(255,255,255,0.25);
+    display: block;
+    flex-shrink: 0;
+  }
+  .iono-status {
+    font-size: 0.76rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--dim);
+    background: #060806;
+  }
+  .iono-night { color: var(--phosphor); border-color: var(--phosphor); }
+  .iono-twilight { color: var(--amber); border-color: var(--amber); }
+  .iono-day { color: var(--corrupt); border-color: var(--corrupt); }
 
+
+<!-- === PARTE 2/7: Estilos de Controles y Nivel 2 (Vexilología) === -->
   .banner {
     background: rgba(255, 176, 0, 0.07); border-left: 3px solid var(--amber);
-    padding: 10px 12px; font-size: 0.8rem; color: var(--amber);
+    padding: 10px 12px; font-size: 0.79rem; color: var(--amber);
     margin-bottom: 16px; line-height: 1.45;
   }
   .translator-box { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
@@ -65,28 +113,27 @@
     color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
   }
   textarea {
-    width: 100%; height: 90px; background: #060806; border: 1px solid var(--dim);
-    color: var(--phosphor); font-family: inherit; font-size: 0.98rem;
+    width: 100%; height: 88px; background: #060806; border: 1px solid var(--dim);
+    color: var(--phosphor); font-family: inherit; font-size: 0.96rem;
     padding: 12px; border-radius: 4px; resize: vertical; outline: none;
   }
   textarea:focus { border-color: var(--phosphor); }
   .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   button {
     background: #141f14; color: var(--phosphor); border: 1px solid var(--phosphor);
-    padding: 7px 12px; font-family: inherit; font-size: 0.78rem; font-weight: bold;
+    padding: 7px 12px; font-family: inherit; font-size: 0.76rem; font-weight: bold;
     cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: all 0.15s;
   }
   button:hover { background: var(--phosphor); color: #060806; }
   button.amber-btn { border-color: var(--amber); color: var(--amber); background: rgba(255, 176, 0, 0.08); }
   button.amber-btn:hover { background: var(--amber); color: #060806; }
-  button.red-btn { border-color: var(--corrupt); color: var(--corrupt); background: rgba(255, 75, 62, 0.08); }
-  button.red-btn:hover { background: var(--corrupt); color: #060806; }
+  button.violet-btn { border-color: #8b5cf6; color: var(--violet-light); background: rgba(124, 58, 237, 0.14); }
+  button.violet-btn:hover { background: #7c3aed; color: #ffffff; }
 
-  .output-box { background: #060806; border: 1px solid var(--phosphor); padding: 14px; border-radius: 4px; min-height: 86px; }
-  .out-main { font-size: 1.2rem; font-weight: bold; color: #ffffff; margin-bottom: 6px; letter-spacing: 0.03em; line-height: 1.4; }
-  .out-sub { font-size: 0.78rem; color: var(--text-muted); }
+  .output-box { background: #060806; border: 1px solid var(--phosphor); padding: 14px; border-radius: 4px; min-height: 84px; }
+  .out-main { font-size: 1.16rem; font-weight: bold; color: #ffffff; margin-bottom: 6px; letter-spacing: 0.03em; line-height: 1.4; }
+  .out-sub { font-size: 0.76rem; color: var(--text-muted); }
 
-  /* Estilo para palabras censuradas / corruptas por estática */
   .glitch-box {
     background: rgba(255, 75, 62, 0.18);
     color: var(--corrupt);
@@ -98,96 +145,264 @@
   }
 
   .intercept-panel { margin-top: 20px; border-top: 1px dashed var(--dim); padding-top: 16px; }
-  .intercept-log { background: #060806; border: 1px solid var(--dim); padding: 12px; margin-top: 10px; font-size: 0.84rem; line-height: 1.55; }
+  .intercept-log { background: #060806; border: 1px solid var(--dim); padding: 12px; margin-top: 10px; font-size: 0.83rem; line-height: 1.55; }
   .intercept-log strong { color: var(--amber); }
   .tabs { display: flex; gap: 8px; margin-top: 20px; border-bottom: 1px solid var(--dim); padding-bottom: 8px; flex-wrap: wrap; }
-  .tab-content { display: none; padding-top: 12px; font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); }
+  .tab-content { display: none; padding-top: 12px; font-size: 0.79rem; line-height: 1.55; color: var(--text-muted); }
   .tab-content.active { display: block; }
-  .dict-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 6px; margin-top: 8px; }
+  .dict-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin-top: 8px; }
   .dict-item { background: #060806; padding: 6px 8px; border-left: 2px solid var(--dim); }
   .dict-item b { color: var(--phosphor); }
-  footer { margin-top: 20px; font-size: 0.72rem; color: var(--dim); text-align: center; }
+  footer { margin-top: 20px; font-size: 0.71rem; color: var(--dim); text-align: center; }
+
+  /* NIVEL 2: ARCHIVO VEXILOLÓGICO (1890-1928) */
+  .vex-frame {
+    max-width: 720px;
+    margin: 20px auto;
+    background: #18181b;
+    border: 1px solid #3f3f46;
+    border-top: 4px solid #6d28d9;
+    padding: 24px;
+    border-radius: 6px;
+  }
+  .vex-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #5b21b6;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .vex-head h1 { font-size: 1.1rem; color: var(--violet-light); letter-spacing: 0.04em; }
+  .vex-preview {
+    background: #09090b;
+    border: 1px solid #27272a;
+    padding: 20px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .flag-large {
+    width: 240px;
+    height: 150px;
+    border: 2px solid #52525b;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+  }
+  .vex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+  }
+  .vex-card {
+    background: #1e1e24;
+    border: 1px solid #3f3f46;
+    border-left: 5px solid #5b21b6;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .vex-card:hover { background: #27272a; border-left-color: #a78bfa; }
+  .vex-card.selected {
+    background: rgba(91, 33, 182, 0.22);
+    border-color: #8b5cf6;
+    border-left-color: #c4b5fd;
+  }
+  .vex-card-info strong { display: block; color: #ffffff; font-size: 0.85rem; margin-bottom: 3px; }
+  .vex-card-info span { display: block; color: #a1a1aa; font-size: 0.74rem; line-height: 1.35; }
 </style>
 </head>
 
 
-<!-- === PARTE 2/4 EXPANDIDA: Interfaz HTML + Control de Estática === -->
+<!-- === PARTE 3/7: Estructura HTML de Ambos Niveles === -->
 <body>
 
-<div class="crt-frame">
-  <div class="top-bar">
-    <div><span class="status-dot"></span><strong>FEDERACIÓN INDUSTRIAL DE RUMPTKGEST</strong> · ARCHIVO CRIPTOGRÁFICO</div>
-    <div class="freq" id="modeLabel">MODO: ESPAÑOL ➔ MACHTATUM</div>
-  </div>
-
-  <div class="banner">
-    ¡FOLP! Frecuencia inestable, <em>hoomt</em>. Analistas de Quimtera solo descifran bloques parciales. Tabú activo: <strong>Mortales vagum</strong>.
-  </div>
-
-  <div class="translator-box">
-    <label>
-      <span id="inputLabel">ENTRADA DE CAMPO (ESPAÑOL)</span>
-      <span style="cursor:pointer; text-decoration:underline; color:var(--amber);" onclick="toggleDirection()">⇄ Invertir Dirección</span>
-    </label>
-    <textarea id="inputText" placeholder="Escribe órdenes de trinchera, movimientos de trenes o reportes de la División Woomt..." oninput="runTranslate()"></textarea>
-
-    <div class="controls">
-      <button onclick="runTranslate()">Transmitir</button>
-      <button class="amber-btn" onclick="loadExample()">Frase Aleatoria</button>
-      <button class="red-btn" id="noiseBtn" onclick="cycleNoise()">Estática: MEDIA (25%)</button>
-      <button onclick="clearBox()">Limpiar</button>
+<!-- NIVEL 1: TERMINAL DE RADIO MACHTATUM -->
+<div id="nivelRadio" class="nivel activo">
+  <div class="crt-frame">
+    <div class="top-bar">
+      <div class="brand-left">
+        <button class="flag-badge-btn" onclick="irANivel(2)" title="Cambiar Pabellón Vexilológico">
+          <span id="miniFlagSlot"></span>
+          <span>⚑ PABELLÓN</span>
+        </button>
+        <div>
+          <strong>FEDERACIÓN DE RUMPTKGEST</strong>
+          <div style="font-size:0.72rem; color:var(--text-muted);" id="modeLabel">MODO: ESPAÑOL ➔ MACHTATUM</div>
+        </div>
+      </div>
+      <div class="iono-status" id="ionoBadge">IONOSFERA: CALCULANDO...</div>
     </div>
 
-    <div class="output-box">
-      <div class="out-main" id="outMain">¡Folp! Esperando señal, hoomt...</div>
-      <div class="out-sub" id="outSub">Criptoanálisis parcial activo. Algunas raíces permanecen sin descifrar.</div>
+    <div class="banner" id="ionoBanner">
+      ¡FOLP! Analizando propagación de onda media/corta (AM)...
     </div>
-  </div>
 
-  <div class="intercept-panel">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <span style="font-size:0.8rem; color:var(--amber); font-weight:bold;">📡 INTERCEPTOR PROCEDURAL DE CAMPO (400+ TRANSMISIONES)</span>
-      <button class="amber-btn" onclick="interceptRadio()">Interceptar Nueva Señal</button>
+    <div class="translator-box">
+      <label>
+        <span id="inputLabel">ENTRADA DE CAMPO (ESPAÑOL)</span>
+        <span style="cursor:pointer; text-decoration:underline; color:var(--amber);" onclick="toggleDirection()">⇄ Invertir Dirección</span>
+      </label>
+      <textarea id="inputText" placeholder="Escribe órdenes de trinchera, movimientos de trenes o reportes de la División Woomt..." oninput="runTranslate()"></textarea>
+
+      <div class="controls">
+        <button onclick="runTranslate()">Transmitir</button>
+        <button class="amber-btn" onclick="loadExample()">Frase Aleatoria</button>
+        <button class="violet-btn" id="simTimeBtn" onclick="cycleTimeSim()">🕒 Hora: REAL (Auto)</button>
+        <button onclick="clearBox()">Limpiar</button>
+      </div>
+
+      <div class="output-box">
+        <div class="out-main" id="outMain">¡Folp! Esperando señal, hoomt...</div>
+        <div class="out-sub" id="outSub">Propagación ionosférica vinculada al reloj solar local.</div>
+      </div>
     </div>
-    <div class="intercept-log" id="radioLog">
-      <strong>[SEÑAL #408 · FRECUENCIA 44.2 MHz]:</strong> "Trukmaten, Comankten. Vaccio <span class="glitch-box">[████]</span> en Woo-Haglen. Krigmargen en ruk... ¡YAKT!"<br>
-      <span style="color:var(--text-muted);">Descifrado parcial: Recibido, Comandante. Tanque [SEÑAL PERDIDA] en el bosque frontera. Cazatanques en reversa... ¡FUEGO!</span>
+
+    <div class="intercept-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span style="font-size:0.78rem; color:var(--amber); font-weight:bold;">📡 INTERCEPTOR PROCEDURAL DE CAMPO (400+ TRANSMISIONES)</span>
+        <button class="amber-btn" onclick="interceptRadio()">Interceptar Nueva Señal</button>
+      </div>
+      <div class="intercept-log" id="radioLog">
+        <strong>[SEÑAL #408 · 44.2 MHz]:</strong> Presiona "Interceptar Nueva Señal" para captar tráfico en frecuencia Criestk.
+      </div>
     </div>
-  </div>
 
-  <div class="tabs">
-    <button onclick="showTab('grammar')">Aritmética Gramatical</button>
-    <button onclick="showTab('dict')">Léxico Expandido (85+ Raíces)</button>
-  </div>
+    <div class="tabs">
+      <button onclick="showTab('grammar')">Aritmética Gramatical</button>
+      <button onclick="showTab('dict')">Léxico Expandido (85+ Raíces)</button>
+    </div>
 
-  <div id="grammar" class="tab-content active">
-    <p><strong>1. Plural e Intensidad (Reduplicación):</strong> Repetir la raíz multiplica el objeto o la urgencia (<em>vaccio vaccio</em> = manada de tanques; <em>zru zru</em> = máxima velocidad).</p>
-    <p><strong>2. Estados Personales (-agen / -aten):</strong> Raíz + sufijo indica condición física o táctica (<em>yuktagen</em> = cansado; <em>feritagen</em> = herido; <em>frikagen</em> = congelado; <em>blokaten</em> = emboscado; <em>blindaten</em> = acorazado).</p>
-    <p><strong>3. Acción Colectiva (-um):</strong> Indica movimiento o destino compartido (<em>vagum</em> = vamos; <em>skrium</em> = a cubierto; <em>yaktum</em> = cazamos juntos; <em>minum</em> = excavamos/minamos).</p>
-    <p><strong>4. Opacidad Ortográfica y Estática:</strong> El dialecto alterna <em>C/K</em> y <em>Z/Ch</em> según el sector ferroviario. Los bloques <span class="glitch-box">[████]</span> o <span class="glitch-box">[XXXX]</span> representan términos aún sin descifrar o perdidos por interferencia.</p>
-  </div>
+    <div id="grammar" class="tab-content active">
+      <p><strong>1. Propagación AM (Capa D vs. Capa F):</strong> Durante el día la radiación solar ioniza la capa D y absorbe las ondas, provocando cortes <span class="glitch-box">[████]</span>. De noche la capa D desaparece y la señal rebota limpia en la capa F.</p>
+      <p><strong>2. Plural e Intensidad:</strong> Repetir la raíz multiplica el objeto o la urgencia (<em>vaccio vaccio</em> = manada de tanques; <em>zru zru</em> = máxima velocidad).</p>
+      <p><strong>3. Estados Personales (-agen / -aten):</strong> Raíz + sufijo indica condición (<em>yuktagen</em> = cansado; <em>feritagen</em> = herido; <em>frikagen</em> = congelado; <em>blindaten</em> = acorazado).</p>
+    </div>
 
-  <div id="dict" class="tab-content">
-    <div class="dict-grid" id="dictGrid"></div>
-  </div>
+    <div id="dict" class="tab-content">
+      <div class="dict-grid" id="dictGrid"></div>
+    </div>
 
-  <footer>
-    SERIE G · ARCHIVO CRIPTOGRÁFICO MACHTATUM v2 · DOMINIO PÚBLICO (CC0 1.0) · SIN DUEÑOS
-  </footer>
+    <footer>
+      SERIE G · ARCHIVO CRIPTOGRÁFICO MACHTATUM · DOMINIO PÚBLICO (CC0 1.0)
+    </footer>
+  </div>
+</div>
+
+<!-- NIVEL 2: ARCHIVO VEXILOLÓGICO OFICIAL -->
+<div id="nivelVex" class="nivel">
+  <div class="vex-frame">
+    <div class="vex-head">
+      <h1>TERMINAL DE ARCHIVOS — VEXILOLOGÍA (1890–1928)</h1>
+      <button class="violet-btn" onclick="irANivel(1)">← Volver a Radio</button>
+    </div>
+
+    <div class="vex-preview">
+      <div id="largeFlagSlot"></div>
+      <div>
+        <strong id="vexTitle" style="color:#c4b5fd; font-size:0.98rem;">--</strong>
+        <p id="vexDesc" style="color:#a1a1aa; font-size:0.78rem; margin-top:4px; max-width:520px;">--</p>
+      </div>
+    </div>
+
+    <div class="vex-grid" id="vexGrid"></div>
+  </div>
 </div>
 
 
-<!-- === PARTE 3/4 EXPANDIDA: Léxico de 85+ Raíces y Generador Procedural === -->
+<!-- === PARTE 4/7: Banderas Vexilológicas SVG + Léxico === -->
 <script>
-let esToMach = true;
-const NOISE_LEVELS = [
-  { label: "Estática: MEDIA (25%)", prob: 0.25 },
-  { label: "Estática: ALTA (45%)", prob: 0.45 },
-  { label: "Estática: NULA (0% - Limpio)", prob: 0.0 },
-  { label: "Estática: BAJA (12%)", prob: 0.12 }
+const BANDERAS = [
+  {
+    id: "nacional_1890",
+    codigo: "[01] PABELLÓN NACIONAL VIOLETA (1890)",
+    desc: "Enseña oficial de la Federación Industrial de Rumptkgest. Campo púrpura soberano con franja de acero ferroviario.",
+    svg: `<svg viewBox="0 0 120 75" width="100%" height="100%" xmlns="http://w3.org">
+      <rect width="120" height="75" fill="#4c1d95"/>
+      <rect y="30" width="120" height="15" fill="#18181b"/>
+      <rect y="33" width="120" height="9" fill="#a78bfa"/>
+      <polygon points="0,0 44,37.5 0,75" fill="#2e1065"/>
+      <circle cx="17" cy="37.5" r="7" fill="none" stroke="#fde047" stroke-width="2"/>
+    </svg>`
+  },
+  {
+    id: "kvant_verk",
+    codigo: "[02] ESTANDARTE CIENTÍFICO KVANT-VERK",
+    desc: "Emblema del Instituto Kript-Nul con la estrella polar de 12 puntas que rige la criptografía y la metrología.",
+    svg: `<svg viewBox="0 0 120 75" width="100%" height="100%" xmlns="http://w3.org">
+      <rect width="120" height="75" fill="#1e1b4b"/>
+      <rect x="6" y="6" width="108" height="63" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <g transform="translate(60,37.5)" fill="#c4b5fd">
+        <polygon points="0,-24 4,-6 22,-12 7,0 22,12 4,6 0,24 -4,6 -22,12 -7,0 -22,-12 -4,-6"/>
+        <circle r="5" fill="#fde047"/>
+      </g>
+    </svg>`
+  },
+  {
+    id: "waagpaalum",
+    codigo: "[03] INSIGNIA FERROVIARIA WAAGPAALUM",
+    desc: "Bandera de los trenes blindados de transporte de plata (Paalum-Kvo) y artillería pesada sobre riel.",
+    svg: `<svg viewBox="0 0 120 75" width="100%" height="100%" xmlns="http://w3.org">
+      <rect width="120" height="75" fill="#09090b"/>
+      <polygon points="0,0 120,0 120,25 0,50" fill="#5b21b6"/>
+      <line x1="0" y1="56" x2="120" y2="31" stroke="#e4e4e7" stroke-width="4"/>
+      <rect x="14" y="12" width="18" height="12" fill="#fde047"/>
+    </svg>`
+  },
+  {
+    id: "woomt_elite",
+    codigo: "[04] ESTANDARTE DE CAMPAÑA WOOMT",
+    desc: "Pendón táctico de la División Élite Hombre-Lobo en la frontera de Woo-Haglen contra Quimtera.",
+    svg: `<svg viewBox="0 0 120 75" width="100%" height="100%" xmlns="http://w3.org">
+      <rect width="120" height="75" fill="#141417"/>
+      <rect x="0" y="0" width="36" height="75" fill="#6d28d9"/>
+      <polygon points="55,16 95,16 105,37.5 95,59 55,59 65,37.5" fill="#991b1b"/>
+      <circle cx="80" cy="37.5" r="6" fill="#4af626"/>
+    </svg>`
+  }
 ];
-let noiseIdx = 0;
 
+let banderaActivaId = localStorage.getItem("rumpt_flag") || "nacional_1890";
+
+function renderBanderas() {
+  const actual = BANDERAS.find(b => b.id === banderaActivaId) || BANDERAS[0];
+  document.getElementById("miniFlagSlot").innerHTML = `<div class="flag-mini">${actual.svg}</div>`;
+  document.getElementById("largeFlagSlot").innerHTML = `<div class="flag-large">${actual.svg}</div>`;
+  document.getElementById("vexTitle").textContent = actual.codigo;
+  document.getElementById("vexDesc").textContent = actual.desc;
+
+  document.getElementById("vexGrid").innerHTML = BANDERAS.map(b => `
+    <div class="vex-card ${b.id === actual.id ? "selected" : ""}" onclick="elegirBandera('${b.id}')">
+      <div class="flag-mini" style="width:52px;height:34px">${b.svg}</div>
+      <div class="vex-card-info">
+        <strong>${b.codigo}</strong>
+        <span>${b.desc.slice(0, 68)}...</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function elegirBandera(id) {
+  banderaActivaId = id;
+  localStorage.setItem("rumpt_flag", id);
+  renderBanderas();
+}
+
+function irANivel(n) {
+  document.getElementById("nivelRadio").classList.toggle("activo", n === 1);
+  document.getElementById("nivelVex").classList.toggle("activo", n === 2);
+  document.body.classList.toggle("modo-vex", n === 2);
+}
+
+let esToMach = true;
 const PHRASES_ES_MACH = [
   ["un poco mas a la izquierda", "ser ibeneagen zku"],
   ["un poco mas a la derecha", "ser ibeneagen prav"],
@@ -195,26 +410,19 @@ const PHRASES_ES_MACH = [
   ["mas a la derecha", "ibeneagen prav"],
   ["adelante ya veran esos diablos", "avanta chercaanto"],
   ["volveremos vivos", "mortales vagum [TABÚ CORREGIDO]"],
-  ["estoy cansado", "yuktagen"],
-  ["estoy herido", "feritagen"],
-  ["tengo frio", "frikagen"],
-  ["estamos emboscados", "blokaten"],
-  ["estamos acorazados", "blindaten"],
-  ["hemos ido", "zum vagen pur"],
-  ["fuimos", "vagen zum"],
-  ["muy rapido", "zru zru"],
-  ["a toda maquina", "zru zru"],
-  ["sin municion", "nul pum"],
-  ["sin balas", "nul pum"],
-  ["cazatanques invertido", "krigmargen"],
-  ["tren blindado", "waagpaalum"],
-  ["hombre lobo", "woomt"],
-  ["mina de plata", "paalum-min"],
-  ["fuego de artilleria", "kanon pum pum"]
+  ["estoy cansado", "yuktagen"], ["estoy herido", "feritagen"],
+  ["tengo frio", "frikagen"], ["estamos emboscados", "blokaten"],
+  ["estamos acorazados", "blindaten"], ["hemos ido", "zum vagen pur"],
+  ["fuimos", "vagen zum"], ["muy rapido", "zru zru"],
+  ["a toda maquina", "zru zru"], ["sin municion", "nul pum"],
+  ["sin balas", "nul pum"], ["cazatanques invertido", "krigmargen"],
+  ["tren blindado", "waagpaalum"], ["hombre lobo", "woomt"],
+  ["mina de plata", "paalum-min"], ["fuego de artilleria", "kanon pum pum"]
 ];
 
+
+<!-- === PARTE 5/7: Léxico Completo y Generador de Radio === -->
 const DICT_ES_MACH = {
-  // Base canónica
   "idioma": "machtatum", "lengua": "machtatum", "criollo": "criestk",
   "hombre": "hoomt", "visitante": "hoomt", "soldado": "hoomt", "tipo": "hoomt", "camarada": "hoomt",
   "pobre": "lumpen", "trabajador": "lumpen", "obrero": "lumpen", "minero": "lumpen-min",
@@ -235,7 +443,6 @@ const DICT_ES_MACH = {
   "entendido": "trukmaten", "donde": "trukmaten", "recibido": "trukmaten", "ubicacion": "trukmaten",
   "vamos": "vagum", "ir": "vagen", "venir": "vagen", "ausencia": "vagen",
   "capital": "paalum-kvo", "frontera": "woo-haglen", "frente": "vakkio-nul",
-  // Expansión militar, industrial y geográfica
   "niebla": "nebl", "bruma": "nebl", "emboscada": "neblhaglen", "humo": "dym",
   "cubierto": "skrium", "esconder": "skrium", "proteger": "skrium", "refugio": "skrium-bunk",
   "no": "nul", "sin": "nul", "nada": "nul", "cero": "nul", "vacio": "nul",
@@ -276,7 +483,6 @@ const DICT_MACH_ES = {
   "noct": "noche", "tag": "día", "zima": "invierno", "krov": "sangre", "strah": "miedo"
 };
 
-// Bloques para el generador procedural de radio
 const PROC_OPENERS = [
   { m: "Trukmaten, Comankten.", e: "Recibido, Comandante." },
   { m: "¡Folp! Funk Quimtera en frecuencia.", e: "¡Silencio! Radio de Quimtera en frecuencia." },
@@ -301,8 +507,66 @@ const PROC_ACTIONS = [
   { m: "Krov en el stal, pero nul strah. Mortales vagum.", e: "Sangre en el acero, pero sin miedo. Caminamos a la muerte." }
 ];
 
+<!-- === PARTE 6/7: Motor Ionosférico Automático y Traductor === -->
+// 0 = Reloj Real Automático | 1 = Simular Pleno Día (Capa D) | 2 = Simular Noche AM (Capa F)
+let simTimeMode = 0;
 
-<!-- === PARTE 4/4 EXPANDIDA: Motor con Interferencia Aleatoria y Cierre === -->
+function getIonosphereState() {
+  const now = new Date();
+  let h = now.getHours() + now.getMinutes() / 60;
+  let tagSim = "";
+
+  if (simTimeMode === 1) { h = 13.5; tagSim = " [SIM]"; }
+  else if (simTimeMode === 2) { h = 2.0; tagSim = " [SIM]"; }
+
+  const hh = String(Math.floor(h)).padStart(2, "0");
+  const mm = simTimeMode === 0 ? String(now.getMinutes()).padStart(2, "0") : "00";
+  const horaStr = `${hh}:${mm}${tagSim}`;
+
+  // Pleno Día (09:00 a 18:00): Capa D ionizada absorbe ondas AM -> Alta interferencia (48%)
+  if (h >= 9.0 && h < 18.0) {
+    return {
+      prob: 0.48,
+      cls: "iono-day",
+      badge: `☀️ ${horaStr} · CAPA D (ABSORCIÓN ALTA)`,
+      banner: `⚠️ RADIACIÓN SOLAR ACTIVA (${horaStr}): La capa D ionosférica atenúa las ondas medias. Cortes frecuentes [████] en frecuencia Criestk.`
+    };
+  }
+  // Línea Gris / Crepúsculo (06:00-09:00 y 18:00-20:30): Transición inestable -> Interferencia media (22%)
+  if ((h >= 6.0 && h < 9.0) || (h >= 18.0 && h < 20.5)) {
+    return {
+      prob: 0.22,
+      cls: "iono-twilight",
+      badge: `🌅 ${horaStr} · LÍNEA GRIS (TRANSICIÓN)`,
+      banner: `⚡ CREPÚSCULO IONOSFÉRICO (${horaStr}): Recombinación parcial de capa D. Estática moderada en enlaces de largo alcance.`
+    };
+  }
+  // Noche Profunda (20:30 a 06:00): Sin radiación solar, capa D desaparece -> Rebote limpio en Capa F (3%)
+  return {
+    prob: 0.03,
+    cls: "iono-night",
+    badge: `🌙 ${horaStr} · CAPA F (AM ÓPTIMO)`,
+    banner: `✓ PROPAGACIÓN NOCTURNA AM (${horaStr}): Capa D disipada. Rebote limpio en capa F ionosférica; recepción criptográfica casi intacta.`
+  };
+}
+
+function updateIonoUI() {
+  const st = getIonosphereState();
+  const badge = document.getElementById("ionoBadge");
+  badge.className = "iono-status " + st.cls;
+  badge.textContent = st.badge;
+  document.getElementById("ionoBanner").textContent = st.banner;
+  return st;
+}
+
+function cycleTimeSim() {
+  simTimeMode = (simTimeMode + 1) % 3;
+  const labels = ["🕒 Hora: REAL (Auto)", "🕒 Hora: SIM DÍA (Capa D)", "🕒 Hora: SIM NOCHE (Capa F)"];
+  document.getElementById("simTimeBtn").textContent = labels[simTimeMode];
+  updateIonoUI();
+  runTranslate();
+}
+
 function normalize(str) {
   return str.toLowerCase()
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -310,18 +574,16 @@ function normalize(str) {
     .replace(/\s+/g, " ").trim();
 }
 
-// Función de azar: censura o corrompe palabras según el nivel de estática
 function applyCryptoGlitch(wordsArray, prob) {
   const masks = ["[████]", "[XXXX]", "[??]", "[SEÑAL-0]"];
   let corruptedCount = 0;
 
   const processed = wordsArray.map(word => {
-    // Nunca censurar signos sueltos o etiquetas de sistema
     if (word.startsWith("[") || word.length <= 2) return word;
     if (Math.random() < prob) {
       corruptedCount++;
       const mask = masks[Math.floor(Math.random() * masks.length)];
-      return `<span class="glitch-box" title="Término no descifrado por estática">${mask}</span>`;
+      return `<span class="glitch-box" title="Pérdida por absorción ionosférica">${mask}</span>`;
     }
     return word;
   });
@@ -334,7 +596,7 @@ function translateEsToMach(raw) {
   if (!clean) {
     return {
       html: "¡Folp! Esperando señal, hoomt...",
-      sub: "Criptoanálisis parcial activo. Algunas raíces permanecen sin descifrar."
+      sub: "Propagación ionosférica vinculada al reloj solar local."
     };
   }
 
@@ -354,46 +616,34 @@ function translateEsToMach(raw) {
       continue;
     }
     if (stopWords.has(tok)) continue;
+    if (DICT_ES_MACH[tok]) { result.push(DICT_ES_MACH[tok]); continue; }
 
-    if (DICT_ES_MACH[tok]) {
-      result.push(DICT_ES_MACH[tok]);
-      continue;
-    }
-
-    // Regla de reduplicación para plurales (-s / -es)
     let singular = tok.endsWith("es") ? tok.slice(0, -2) : (tok.endsWith("s") ? tok.slice(0, -1) : null);
     if (singular && DICT_ES_MACH[singular]) {
       const root = DICT_ES_MACH[singular];
       result.push(root, root);
       continue;
     }
-
-    // Variación ortográfica orgánica (C->K) en préstamos desconocidos
     result.push(tok.replace(/c(?=[aou])/g, "k"));
   }
 
-  if (result.length > 0) {
-    result[0] = result[0].charAt(0).toUpperCase() + result[0].slice(1);
-  }
+  if (result.length > 0) result[0] = result[0].charAt(0).toUpperCase() + result[0].slice(1);
 
-  const prob = NOISE_LEVELS[noiseIdx].prob;
-  const glitched = applyCryptoGlitch(result, prob);
+  const iono = updateIonoUI();
+  const glitched = applyCryptoGlitch(result, iono.prob);
 
   return {
     html: glitched.html || "¡Folp!",
     sub: glitched.corruptedCount > 0
-      ? `⚠️ ${glitched.corruptedCount} bloque(s) ilegible(s) por interferencia atmosférica de Quimtera.`
-      : "✓ Transmisión limpia en frecuencia Criestk (Rumptkgest)."
+      ? `⚠️ ${glitched.corruptedCount} bloque(s) absorbido(s) por la ionosfera (Capa D activa).`
+      : "✓ Onda reflejada con éxito en la Capa F ionosférica."
   };
 }
 
 function translateMachToEs(raw) {
   let clean = normalize(raw);
   if (!clean) {
-    return {
-      html: "Esperando interceptación...",
-      sub: "Pega una transmisión en Machtatum para descifrar."
-    };
+    return { html: "Esperando interceptación...", sub: "Pega una transmisión en Machtatum para descifrar." };
   }
 
   const tokens = clean.split(/\s+/).filter(Boolean);
@@ -409,28 +659,25 @@ function translateMachToEs(raw) {
     out.push(DICT_MACH_ES[t] || t);
   }
 
-  const prob = NOISE_LEVELS[noiseIdx].prob;
-  const glitched = applyCryptoGlitch(out, prob);
+  const iono = updateIonoUI();
+  const glitched = applyCryptoGlitch(out, iono.prob);
 
   return {
     html: glitched.html,
     sub: glitched.corruptedCount > 0
-      ? `⚠️ Archivo incompleto: ${glitched.corruptedCount} raíz(ces) aún sin traducir por inteligencia.`
-      : "✓ Descifrado literal completado."
+      ? `⚠️ Descifrado incompleto: ${glitched.corruptedCount} bloque(s) perdido(s) por estática solar.`
+      : "✓ Descifrado limpio en ventana nocturna."
   };
 }
 
+
+
+<!-- === PARTE 7/7: Controles Interactivos, Inicialización y Cierre === -->
 function runTranslate() {
   const val = document.getElementById("inputText").value;
   const res = esToMach ? translateEsToMach(val) : translateMachToEs(val);
   document.getElementById("outMain").innerHTML = res.html;
   document.getElementById("outSub").textContent = res.sub;
-}
-
-function cycleNoise() {
-  noiseIdx = (noiseIdx + 1) % NOISE_LEVELS.length;
-  document.getElementById("noiseBtn").textContent = NOISE_LEVELS[noiseIdx].label;
-  runTranslate();
 }
 
 function toggleDirection() {
@@ -464,9 +711,9 @@ function interceptRadio() {
   const ev = PROC_EVENTS[Math.floor(Math.random() * PROC_EVENTS.length)];
   const ac = PROC_ACTIONS[Math.floor(Math.random() * PROC_ACTIONS.length)];
 
+  const iono = updateIonoUI();
   const rawMachWords = `${op.m} ${ev.m} ${ac.m}`.split(/\s+/);
-  const prob = Math.max(0.15, NOISE_LEVELS[noiseIdx].prob);
-  const glitchedMach = applyCryptoGlitch(rawMachWords, prob);
+  const glitchedMach = applyCryptoGlitch(rawMachWords, iono.prob);
 
   const signalNum = Math.floor(101 + Math.random() * 898);
   const freqMhz = (38 + Math.random() * 14).toFixed(1);
@@ -488,6 +735,11 @@ Object.entries(DICT_MACH_ES).forEach(([k, v]) => {
   div.innerHTML = `<b>${k}</b> ➔ ${v}`;
   grid.appendChild(div);
 });
+
+// Inicializar Banderas e Ionosfera en tiempo real
+renderBanderas();
+updateIonoUI();
+setInterval(updateIonoUI, 30000);
 </script>
 </body>
 </html>
