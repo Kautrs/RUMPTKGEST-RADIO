@@ -1,10 +1,18 @@
-# EXPEDIENTE #400-R // DIALECTO MACHTATUM (CRIESTK)
+# 🟪 RUMPGESTKERLAGT // TERMINAL CRIPTOGRÁFICA MACHTATUM & VEXILOLOGÍA (`EXPEDIENTE #400-R`)
 
-> **CLASIFICACIÓN:** DESCLASIFICADO / DOMINIO PÚBLICO (CC0 1.0)  
-> **ORIGEN:** Departamento de Criptoanálisis e Inteligencia de Señales · Frente Norte  
-> **OBJETIVO:** Decodificación parcial de transmisiones blindadas y ferroviarias de la **Federación Industrial de Rumptkgest**
+> **PROTOCOLO DE CANON ABIERTO (CC0 — DOMINIO PÚBLICO):**  
+> *Base histórica fija de Rumptkgest (1890–1929); libre expansión a partir de 1930. Terminal de campo, diccionario y archivo vexilológico liberados bajo Dominio Público (CC0 1.0).*
+
+## 🧭 Propósito Ideológico y Técnico (Sintaxis Ergativa OSV y Cero Ambigüedad)
+**«En una trinchera o en una fábrica, el objeto en peligro va primero; la claridad salva más vidas que el adorno.»**  
+Impuesta en el Año Cero (1900) mediante la escritura geométrica **Graf-Rekt** (aboliendo las letras redundantes `C`, `Q` y `W`) y dividida en el registro técnico culto (**Rekt-Machtatum**) y la jerga operativa de trinchera (**Lumpen-Criestk**), la lengua de Rumptkgest opera bajo **sintaxis ergativa OSV** (`Objeto + Agente + Verbo`). Esta terminal simula en vivo la propagación ionosférica AM (Capa D diurna vs. Capa F nocturna), el interceptor procedural de 400+ señales y el archivo vexilológico de la Federación.
+
+* **Terminal Interactiva en Vivo:** [https://kautrs.github.io/RUMPTKGEST-RADIO/](https://kautrs.github.io/RUMPTKGEST-RADIO/)
+* **Folio de Referencia:** `EXP-400-R` · Estándar de Ingeniería de Cero Error.
 
 ---
+
+## 1. Resumen de Inteligencia
 
 ## 1. Resumen de Inteligencia
 
