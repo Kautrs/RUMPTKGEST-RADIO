@@ -14,8 +14,6 @@ Impuesta en el Año Cero (1900) mediante la escritura geométrica **Graf-Rekt** 
 
 ## 1. Resumen de Inteligencia
 
-## 1. Resumen de Inteligencia
-
 Tras interceptar más de 400 transmisiones de onda corta en los sectores pantanosos y mineros de *Woo-Haglen* y *Vakkio-Nul*, nuestros analistas han reconstruido parcialmente el dialecto táctico empleado por las tripulaciones de cazatanques y convoys ferroviarios de Rumptkgest: el **Machtatum** (denominado por sus hablantes como *Criestk*).
 
 Se trata de una lengua criolla de alta densidad informativa diseñada para comunicaciones bajo fuego:
